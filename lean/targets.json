@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-051106-829E-CassaigneSturmianCharacterization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $u=u_0u_1\\cdots$ be a one-sided infinite word over $\\{a,b\\}$. Write $L_n(u)$ for its contiguous factors of length $n$ and $L(u)$ for all its finite factors. The exponent $e(w)$ of a finite word $w$ is $|w|/p(w)$, where $p(w)$ is its least positive period. Here $p$ is a period when $w_i=w_{i+p}$ for all $i$ with $i+p<|w|$.\n\nDefine the asymptotic index and the recurrence quotient by\n$$\n\\operatorname{ind}^{*}(u)=\\inf_{N\\ge 1}\\sup_{\\substack{w\\in L(u)\\\\ |w|\\ge N}}e(w),\n\\qquad\n\\rho^{*}(u)=\\limsup_{n\\to\\infty}\\frac{R_u(n)}{n}.\n$$\nHere $R_u(n)$ is the least length $M$ such that every factor in $L_M(u)$ contains every factor in $L_n(u)$, with $R_u(n)=+\\infty$ if there is no such length.\n\nCassaigne's Theorem 3.3 gives $\\operatorname{ind}^{*}(u)=\\rho^{*}(u)$ for Sturmian words. Does the converse hold for every one-sided infinite binary word?\n$$\n\\operatorname{ind}^{*}(u)=\\rho^{*}(u)\\quad\\Longrightarrow\\quad u\\text{ is Sturmian.}\n$$",
+          "title": "Does equality of the asymptotic index and recurrence quotient characterize Sturmian words?",
+          "value": "The implication would identify Sturmian words from the agreement of two asymptotic quantities, one measuring repetition exponents and the other measuring recurrence of factors."
+        },
+        "zh": {
+          "statement": "设 $u=u_0u_1\\cdots$ 是字母表 $\\{a,b\\}$ 上的单侧无限词。记 $L_n(u)$ 为 $u$ 的长度为 $n$ 的连续因子集合，$L(u)$ 为它的所有有限因子组成的集合。有限词 $w$ 的指数为 $e(w)=|w|/p(w)$，其中 $p(w)$ 是 $w$ 的最小正周期。若对所有满足 $i+p<|w|$ 的下标 $i$ 都有 $w_i=w_{i+p}$，则 $p$ 是 $w$ 的周期。\n\n定义渐近指数和回归商\n$$\n\\operatorname{ind}^{*}(u)=\\inf_{N\\ge 1}\\sup_{\\substack{w\\in L(u)\\\\ |w|\\ge N}}e(w),\n\\qquad\n\\rho^{*}(u)=\\limsup_{n\\to\\infty}\\frac{R_u(n)}{n}.\n$$\n其中 $R_u(n)$ 是使 $L_M(u)$ 中每个因子都包含 $L_n(u)$ 中每个因子的最小长度 $M$。若不存在这样的长度，则取 $R_u(n)=+\\infty$。\n\nCassaigne 的定理 3.3 说明斯图姆词满足 $\\operatorname{ind}^{*}(u)=\\rho^{*}(u)$。对每个单侧无限二元词，逆命题是否成立？\n$$\n\\operatorname{ind}^{*}(u)=\\rho^{*}(u)\\quad\\Longrightarrow\\quad u\\text{ 是斯图姆词。}\n$$",
+          "title": "渐近指数与回归商相等是否刻画斯图姆词？",
+          "value": "该蕴含式询问能否通过两个渐近量的一致性辨认斯图姆词，其中一个衡量重复的指数，另一个衡量因子的回归。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Julien Cassaigne"
+        ],
+        "locator": "§3.1, Open problem 2, second question, printed p. 707 (PDF p. 7), “Does it characterize Sturmian words?”",
+        "path": "README.md",
+        "prior_credit": "Cassaigne proves the forward implication in Theorem 3.3. The TrureTuring declaration D5.S1.Words.Complexity.CassaigneSturmianCharacterization.result at 60e05b8f00446405fcf3d4251896a4c004852ef7 refutes the converse using the Fibonacci word with each letter duplicated.",
+        "revision": "ac2023eac251e5f9fe358886e884403d428503a8",
+        "sha256": "e5ea382a9987eab12ade9d956a847b94761ed47690060c0b67fc2c89bace7524"
+      },
+      "state": "preparing",
+      "target_digest": "5b6e0e5e0e06f49f2ecd531c9223318498232702d69934aeb3a549d0b4b5a141"
+    }
+  }
 }
