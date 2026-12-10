@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The type includes constant and eventually periodic words and words that use both letters. Positions begin at zero.",
+      "clause": "binary_word",
+      "conclusion": "All words in the chosen space are covered by the implication from invariant equality to Sturmianity.",
+      "definitions": "A function Nat → Bool represents the infinite word, with true for the letter a and false for the letter b.",
+      "dependencies": "Natural indices and Boolean letters are the only types needed to form the word domain. The invariant and coding definitions use that same domain.",
+      "hypotheses": "Membership in the two-letter word space supplies the domain. Equality of the two invariants is the antecedent of the final implication.",
+      "nonvacuity": "Constant functions and the Fibonacci word inhabit the type. Theorem 3.3 supplies an equality instance from the latter.",
+      "quantifiers": "The statement quantifies over every one-sided infinite word in the chosen binary domain, with each position indexed by a natural number.",
+      "scope_and_credit": "Cassaigne introduces both the general finite alphabet and the binary alphabet in §1. The archive adopts the binary reading of his second question, consistent with the binary comparison in that question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the factor list is empty. For a positive length all offsets from zero through n minus one lie in the host word.",
+      "clause": "contiguous_factors",
+      "conclusion": "The resulting set is L_n(u). The all-length language L(u) is used through these fixed-length sets when taking the exponent supremum.",
+      "definitions": "List.ofFn reads u at the start index plus offsets in Fin n, so the witness describes exactly a consecutive block of length n.",
+      "dependencies": "The exponent uses the factors enumerated at their length. The recurrence condition uses the same factor operation for both lengths.",
+      "hypotheses": "The host word is defined on every natural position and the factor length is a natural number.",
+      "nonvacuity": "The prefix at start zero belongs to the factor language at every length, so these sets are inhabited.",
+      "quantifiers": "For each natural length and each member of its language, a start index in the infinite word witnesses a contiguous occurrence.",
+      "scope_and_credit": "The contiguous-factor language is from §1, printed p. 702, where the paper also defines the union over all factor lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The word length is a positive period for any nonempty word. Period one works for the empty word and its exponent is zero.",
+      "clause": "finite_word_exponent",
+      "conclusion": "The least such p maximizes the quotient of the word length by a nonempty repeating block length, as in the paper.",
+      "definitions": "A positive p gives a periodic prefix of length p after extending the root if p exceeds the word length. For p within the word, the letter equalities are exactly the condition that repetition of the length-p prefix supplies the word.",
+      "dependencies": "The period and exponent use the list length and bounded letter access. The asymptotic index consumes the exponent values at each factor length.",
+      "hypotheses": "The least period is taken among strictly positive lengths. Both indices used by getD are in range whenever the comparison is required.",
+      "nonvacuity": "Every list has a positive period, so the natural-number infimum is the minimum of a nonempty set and the divisor is positive.",
+      "quantifiers": "The period predicate takes a positive natural p and tests every natural i whose shifted index i+p is inside the word.",
+      "scope_and_credit": "This is the shortest-period formulation of Cassaigne’s §2.1 exponent on p. 702, which maximizes the ratio over positive repeating block lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cutoffs at least one are cofinal among natural cutoffs. Zero for an excluded length is the bottom element and does not affect the supremum.",
+      "clause": "asymptotic_index",
+      "conclusion": "The tail exponent suprema form a decreasing sequence, so its limit is the infimum of the suprema, matching the formula in §2.2.",
+      "definitions": "Taking the supremum by length and then over lengths gives the supremum of the exponents of all factors meeting the cutoff.",
+      "dependencies": "The only mathematical inputs are the finite word exponent and the contiguous factor language at each length.",
+      "hypotheses": "For a fixed cutoff only factors whose lengths are at least that cutoff contribute. Values lie in the complete lattice of extended nonnegative reals.",
+      "nonvacuity": "For every cutoff a prefix of positive length at least that cutoff is available and has a defined exponent.",
+      "quantifiers": "The infimum ranges over cutoffs and the supremum ranges over all eligible lengths and all factors at each such length.",
+      "scope_and_credit": "Cassaigne distinguishes this invariant from the global index in §2.2, printed p. 703. The frozen target uses the asymptotic exponent over all factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An n greater than N prevents containment of a length-n factor. At length zero the empty factor fits at start zero and a candidate of length zero is available.",
+      "clause": "recurrence_function",
+      "conclusion": "The infimum of embedded finite candidates in extended naturals gives the least qualifying length, with infinity if the set is empty.",
+      "definitions": "A bounded start and pointwise equality on all offsets in x express contiguous containment. Every factor of w is already a factor of u, so containment of all factors of u at length n is equivalent to the paper’s language equality.",
+      "dependencies": "This uses the frozen factorLanguage operation for the two lengths and the extended-natural infimum of the candidate lengths.",
+      "hypotheses": "The candidate length is a natural number. The condition requires the length-n language of every host block of that length to be the full length-n language of u.",
+      "nonvacuity": "Both factor languages contain prefixes. A constant binary word has a recurrence bound of n at each n, while infinity is representable when a bound does not exist.",
+      "quantifiers": "For fixed n and N, every length-N factor w must contain every length-n factor x at a start that can depend on both factors.",
+      "scope_and_credit": "Section 3, printed p. 706, defines the function using equality of factor languages. The README spells out the equivalent universal containment condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assigned ratio at zero drops out on positive tails. An infinite recurrence bound remains infinite when divided by a finite positive length.",
+      "clause": "recurrence_quotient",
+      "conclusion": "The result is the limsup of the normalized recurrence function, equal to the infimum of its tail suprema.",
+      "definitions": "At positive n the function value is coerced from extended naturals to extended nonnegative reals and divided by n.",
+      "dependencies": "The quotient uses the frozen recurrenceFunction and complete-lattice operations on the same codomain as the asymptotic index.",
+      "hypotheses": "The normalization uses the tested length n. Finite recurrence is not an extra hypothesis of the quotient or the target.",
+      "nonvacuity": "There are positive indices arbitrarily far along the sequence, and each is assigned an extended-real ratio.",
+      "quantifiers": "The upper limit takes the infimum over natural cutoffs of suprema over all test lengths beyond the respective cutoff.",
+      "scope_and_credit": "The ratio and limsup come from §3, printed p. 706. The separate first-occurrence quotient of §3.2 uses a different definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero is included. The slope endpoints are excluded by irrationality, and the floor or ceiling convention is fixed for all indices.",
+      "clause": "mechanical_sturmian",
+      "conclusion": "Satisfaction of one full coding is the paper’s Sturmian predicate and is the consequent of the registered implication.",
+      "definitions": "The letter a, encoded by true, appears precisely when the two consecutive floor readings agree or when the two consecutive ceiling readings agree under the chosen convention.",
+      "dependencies": "The predicate uses real arithmetic, Irrational, Set.Icc and the frozen lower and upper mechanical coding definitions.",
+      "hypotheses": "The slope lies in the closed unit interval and is irrational. The intercept is any real number. The binary letter encoding is fixed.",
+      "nonvacuity": "The Fibonacci word in §1 is a named instance of the predicate. The source gives its slope as two minus the golden ratio.",
+      "quantifiers": "There exist a real slope and intercept, followed by a choice between two codings. The chosen coding holds at every natural index.",
+      "scope_and_credit": "Both equivalent forms of the mechanical definition are present on printed p. 702. The choice of Boolean representation is a detail of the formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes equality at infinity. Finite and infinite cases use the same implication and the same pair of definitions.",
+      "clause": "characterization_converse",
+      "conclusion": "Equality implies Sturmianity in the proposition to be decided. Theorem 3.3 supplies Sturmianity implies equality, hence the converse is the direction relevant to characterization.",
+      "definitions": "The antecedent compares asymptotic index and recurrence quotient in the same extended-real type. The consequent is exactly the frozen mechanical Sturmian predicate.",
+      "dependencies": "The frozen target combines indStar, rhoStar and IsSturmian. The external result and the matching proof wrapper are separate from its definition.",
+      "hypotheses": "Equality is the sole premise. The common value may be infinite, and no uniform recurrence, aperiodicity or other word condition is assumed.",
+      "nonvacuity": "The equality premise is attained by Fibonacci by Theorem 3.3. The cited TrureTuring refutation addresses the same premise with a finite common value.",
+      "quantifiers": "Every one-sided infinite binary word is quantified before the implication. Slope and intercept exist inside its consequent only.",
+      "scope_and_credit": "Julien Cassaigne posed the characterization question on p. 707. The explanation question is separate. TrureTuring authored the later refutation fixed at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45b81ef09e14f1a2aded17f72f387d7e86b8fea361f1e09fa6c9330a692a367b",
+  "repository": "lean4human/L4H-20261210-051106-829E-CassaigneSturmianCharacterization",
+  "reviewer_operation": "site-review-6VlcXGuC0g_1hiPvy2bc5Voqv-b5txx7oxuj4nY91P8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes the vocabulary and complete converse challenged in §3.1. The clauses cover the binary word domain, factor language, finite exponent, both asymptotic invariants, the recurrence bound including infinity, the two mechanical codings and the universally quantified implication. The binary domain follows the archived reading of the short characterization question. The source’s comparison with the binary Prouhet-Thue-Morse word supports that reading, and a binary counterexample also refutes a universal reading encompassing binary words. The forward theorem and the independent explanation question retain their own source roles.",
+  "source_digest": "e5ea382a9987eab12ade9d956a847b94761ed47690060c0b67fc2c89bace7524",
+  "target_id": "proposition"
+}
