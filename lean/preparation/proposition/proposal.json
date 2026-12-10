@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $u=u_0u_1\\cdots$ be a one-sided infinite word over $\\{a,b\\}$.",
+      "id": "binary_word",
+      "lean_fragment": "  ∀ u : ℕ → Bool,\n    CassaigneSturmian.indStar u = CassaigneSturmian.rhoStar u →\n      CassaigneSturmian.IsSturmian u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $L_n(u)$ for its contiguous factors of length $n$ and $L(u)$ for all its finite factors.",
+      "id": "contiguous_factors",
+      "lean_fragment": "noncomputable def CassaigneSturmian.factorLanguage (u : ℕ → Bool) (n : ℕ) :\n    Set (List Bool) :=\n  {w | ∃ i : ℕ, w = List.ofFn (fun j : Fin n => u (i + j.1))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponent $e(w)$ of a finite word $w$ is $|w|/p(w)$, where $p(w)$ is its least positive period. Here $p$ is a period when $w_i=w_{i+p}$ for all $i$ with $i+p<|w|$.",
+      "id": "finite_word_exponent",
+      "lean_fragment": "def CassaigneSturmian.HasPeriod (w : List Bool) (p : ℕ) : Prop :=\n  0 < p ∧ ∀ i : ℕ, i + p < w.length → w.getD i false = w.getD (i + p) false\n\n/-- The least positive period. -/\nnoncomputable def CassaigneSturmian.per (w : List Bool) : ℕ :=\n  sInf {p : ℕ | CassaigneSturmian.HasPeriod w p}\n\n/-- The length of a word divided by its least positive period. -/\nnoncomputable def CassaigneSturmian.exponent (w : List Bool) : ℝ≥0∞ :=\n  (w.length : ℝ≥0∞) / (CassaigneSturmian.per w : ℝ≥0∞)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{ind}^{*}(u)=\\inf_{N\\ge 1}\\sup_{\\substack{w\\in L(u)\\\\ |w|\\ge N}}e(w),",
+      "id": "asymptotic_index",
+      "lean_fragment": "noncomputable def CassaigneSturmian.indexAt (u : ℕ → Bool) (n : ℕ) : ℝ≥0∞ :=\n  ⨆ (w : {w : List Bool // w ∈ CassaigneSturmian.factorLanguage u n}),\n    CassaigneSturmian.exponent w.1\n\n/-- The asymptotic index. -/\nnoncomputable def CassaigneSturmian.indStar (u : ℕ → Bool) : ℝ≥0∞ :=\n  ⨅ N : ℕ, ⨆ n : ℕ, if N ≤ n then CassaigneSturmian.indexAt u n else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $R_u(n)$ is the least length $M$ such that every factor in $L_M(u)$ contains every factor in $L_n(u)$, with $R_u(n)=+\\infty$ if there is no such length.",
+      "id": "recurrence_function",
+      "lean_fragment": "def CassaigneSturmian.HasRecurrenceBound (u : ℕ → Bool) (n N : ℕ) : Prop :=\n  ∀ w : List Bool, w ∈ CassaigneSturmian.factorLanguage u N →\n    ∀ x : List Bool, x ∈ CassaigneSturmian.factorLanguage u n →\n      ∃ i : ℕ, i + x.length ≤ w.length ∧\n        ∀ j : Fin x.length, x.getD j.1 false = w.getD (i + j.1) false\n\n/-- Finite bounds embedded in the extended natural numbers. -/\ndef CassaigneSturmian.recurrenceCandidates (u : ℕ → Bool) (n : ℕ) : Set ℕ∞ :=\n  {r | ∃ N : ℕ, r = (N : ℕ∞) ∧ CassaigneSturmian.HasRecurrenceBound u n N}\n\n/-- The least recurrence bound, with infinity when the set is empty. -/\nnoncomputable def CassaigneSturmian.recurrenceFunction (u : ℕ → Bool) (n : ℕ) : ℕ∞ :=\n  sInf (CassaigneSturmian.recurrenceCandidates u n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho^{*}(u)=\\limsup_{n\\to\\infty}\\frac{R_u(n)}{n}.",
+      "id": "recurrence_quotient",
+      "lean_fragment": "noncomputable def CassaigneSturmian.recurrenceRatio (u : ℕ → Bool) (n : ℕ) : ℝ≥0∞ :=\n  if n = 0 then 0 else\n    (fun r : ℕ∞ => (r : ℝ≥0∞)) (CassaigneSturmian.recurrenceFunction u n) / (n : ℝ≥0∞)\n\n/-- The recurrence quotient. -/\nnoncomputable def CassaigneSturmian.rhoStar (u : ℕ → Bool) : ℝ≥0∞ :=\n  ⨅ n₀ : ℕ, ⨆ n : ℕ, if n₀ ≤ n then CassaigneSturmian.recurrenceRatio u n else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A binary word is Sturmian if there are an irrational $\\alpha\\in[0,1]$ and a real intercept $\\beta$ such that one of the following codings holds for all $n\\ge 0$.\n$$\n\\begin{aligned}\nu_n=a &\\iff \\lfloor\\alpha n+\\beta\\rfloor=\\lfloor\\alpha(n+1)+\\beta\\rfloor,\\\\\nu_n=a &\\iff \\lceil\\alpha n+\\beta\\rceil=\\lceil\\alpha(n+1)+\\beta\\rceil.\n\\end{aligned}\n$$\nThe Lean alphabet is $\\mathrm{Bool}$, with $\\mathrm{true}$ for $a$ and $\\mathrm{false}$ for $b$.",
+      "id": "mechanical_sturmian",
+      "lean_fragment": "def CassaigneSturmian.floorCoding (u : ℕ → Bool) (α β : ℝ) : Prop :=\n  ∀ n : ℕ, u n = true ↔\n    ⌊α * (n : ℝ) + β⌋ = ⌊α * ((n + 1 : ℕ) : ℝ) + β⌋\n\n/-- Upper mechanical coding, with true denoting a. -/\ndef CassaigneSturmian.ceilCoding (u : ℕ → Bool) (α β : ℝ) : Prop :=\n  ∀ n : ℕ, u n = true ↔\n    ⌈α * (n : ℝ) + β⌉ = ⌈α * ((n + 1 : ℕ) : ℝ) + β⌉\n\n/-- Mechanical coding with an irrational slope in the unit interval. -/\ndef CassaigneSturmian.IsSturmian (u : ℕ → Bool) : Prop :=\n  ∃ α β : ℝ, Irrational α ∧ α ∈ Set.Icc 0 1 ∧\n    (CassaigneSturmian.floorCoding u α β ∨ CassaigneSturmian.ceilCoding u α β)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Cassaigne's Theorem 3.3 gives $\\operatorname{ind}^{*}(u)=\\rho^{*}(u)$ for Sturmian words. Does the converse hold for every one-sided infinite binary word?\n$$\n\\operatorname{ind}^{*}(u)=\\rho^{*}(u)\\quad\\Longrightarrow\\quad u\\text{ is Sturmian.}\n$$",
+      "id": "characterization_converse",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ u : ℕ → Bool,\n    CassaigneSturmian.indStar u = CassaigneSturmian.rhoStar u →\n      CassaigneSturmian.IsSturmian u",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac2023eac251e5f9fe358886e884403d428503a8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition identifies the converse of Theorem 3.3 on all one-sided infinite binary words and spells out the factor languages, both extended-valued invariants and both mechanical codings.",
+      "credit": "Julien Cassaigne posed the characterization question and proved the forward equality in his 2008 paper. The fixed TrureTuring result addresses the converse by a duplicated Fibonacci word.",
+      "motivation": "The question asks whether agreement between two asymptotic quantities, measuring repetitions and the recurrence of factors, determines the structure of an infinite binary word.",
+      "statement": "Let $u=u_0u_1\\cdots$ be a one-sided infinite word over $\\{a,b\\}$. Write $L_n(u)$ for its contiguous factors of length $n$ and $L(u)$ for all its finite factors. The exponent $e(w)$ of a finite word $w$ is $|w|/p(w)$, where $p(w)$ is its least positive period. Here $p$ is a period when $w_i=w_{i+p}$ for all $i$ with $i+p<|w|$.\n\nDefine the asymptotic index and the recurrence quotient by\n$$\n\\operatorname{ind}^{*}(u)=\\inf_{N\\ge 1}\\sup_{\\substack{w\\in L(u)\\\\ |w|\\ge N}}e(w),\n\\qquad\n\\rho^{*}(u)=\\limsup_{n\\to\\infty}\\frac{R_u(n)}{n}.\n$$\nHere $R_u(n)$ is the least length $M$ such that every factor in $L_M(u)$ contains every factor in $L_n(u)$, with $R_u(n)=+\\infty$ if there is no such length.\n\nCassaigne's Theorem 3.3 gives $\\operatorname{ind}^{*}(u)=\\rho^{*}(u)$ for Sturmian words. Does the converse hold for every one-sided infinite binary word?\n$$\n\\operatorname{ind}^{*}(u)=\\rho^{*}(u)\\quad\\Longrightarrow\\quad u\\text{ is Sturmian.}\n$$",
+      "title": "Does equality of the asymptotic index and recurrence quotient characterize Sturmian words?"
+    },
+    "zh": {
+      "contribution": "冻结命题在所有单侧无限二元词上写出定理 3.3 的逆命题，明确定义因子语言、两个允许无穷的渐近量，以及两种机械编码。",
+      "credit": "Julien Cassaigne 在 2008 年论文中证明正向等式并提出刻画问题。固定的 TrureTuring 声明通过逐字母复制两次的斐波那契词否证逆命题。",
+      "motivation": "渐近指数衡量长因子的重复程度，回归商衡量所有定长因子在长块中的回归。这个问题询问两者相等能否判定单侧无限二元词的结构。",
+      "statement": "设 $u=u_0u_1\\cdots$ 是字母表 $\\{a,b\\}$ 上的单侧无限词。记 $L_n(u)$ 为 $u$ 的长度为 $n$ 的连续因子集合，$L(u)$ 为它的所有有限因子组成的集合。有限词 $w$ 的指数为 $e(w)=|w|/p(w)$，其中 $p(w)$ 是 $w$ 的最小正周期。若对所有满足 $i+p<|w|$ 的下标 $i$ 都有 $w_i=w_{i+p}$，则 $p$ 是 $w$ 的周期。\n\n定义渐近指数和回归商\n$$\n\\operatorname{ind}^{*}(u)=\\inf_{N\\ge 1}\\sup_{\\substack{w\\in L(u)\\\\ |w|\\ge N}}e(w),\n\\qquad\n\\rho^{*}(u)=\\limsup_{n\\to\\infty}\\frac{R_u(n)}{n}.\n$$\n其中 $R_u(n)$ 是使 $L_M(u)$ 中每个因子都包含 $L_n(u)$ 中每个因子的最小长度 $M$。若不存在这样的长度，则取 $R_u(n)=+\\infty$。\n\nCassaigne 的定理 3.3 说明斯图姆词满足 $\\operatorname{ind}^{*}(u)=\\rho^{*}(u)$。对每个单侧无限二元词，逆命题是否成立？\n$$\n\\operatorname{ind}^{*}(u)=\\rho^{*}(u)\\quad\\Longrightarrow\\quad u\\text{ 是斯图姆词。}\n$$",
+      "title": "渐近指数与回归商相等是否刻画斯图姆词？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051106-829E-CassaigneSturmianCharacterization",
+  "review_scope": {
+    "boundary_cases": "A positive period always exists, including period one for the empty word. An empty set of recurrence bounds yields infinity. The tails from positive lengths omit the length-zero terms. Irrationality excludes the rational endpoints of the slope interval.",
+    "correspondence": {
+      "conclusion": "The word has an irrational mechanical slope in the closed unit interval and a real intercept. One fixed rounding convention gives the required letter equivalence at every natural index.",
+      "correspondence": "The Lean word type is Nat → Bool. The two invariants preserve infinity, and the conclusion existentially quantifies the slope and intercept outside a disjunction of two universally quantified codings.",
+      "definitions": "Section 1 defines contiguous factors and both mechanical codings. Sections 2.1 and 2.2 define the finite exponent and asymptotic index. Section 3 defines the recurrence function and its normalized upper limit.",
+      "hypotheses": "The adopted reading quantifies over one-sided infinite binary words. Equality of the extended-real asymptotic index and recurrence quotient is the only antecedent.",
+      "reviewer": "site-review-6VlcXGuC0g_1hiPvy2bc5Voqv-b5txx7oxuj4nY91P8",
+      "scope": "The question itself is a short reference to the equality. The binary scope is the archive’s interpretation, supported by the binary Sturmian definition and binary comparison in the same paragraph. The first question asks for an explanation of the forward equality and has its own locator.",
+      "source_statement": "Julien Cassaigne, On extremal properties of the Fibonacci word, 2008, §3.1, printed p. 707, Open problem 2, second question. The preceding Theorem 3.3 establishes equality for Sturmian words."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the factor language, periods, invariants and codings within the frozen target. The fixed TrureTuring result addresses the negation in the separate proof submission.",
+    "domains": "Infinite words are indexed by natural numbers from zero. Finite factors are lists over the same two letters. Lengths and starting indices are natural numbers. The recurrence function takes extended natural values and both asymptotic invariants take extended nonnegative real values.",
+    "nonvacuity": "Each factor length has a prefix in the language. The Fibonacci word supplies a word satisfying the equality by Theorems 2.3 and 3.1 and is identified as Sturmian in §1. The formal target permits any binary word and both finite and infinite common values.",
+    "preparer": "site-publication-ac2023eac251e5f9fe358886e884403d428503a8",
+    "reviewer": "site-review-6VlcXGuC0g_1hiPvy2bc5Voqv-b5txx7oxuj4nY91P8",
+    "source_sha256": "e5ea382a9987eab12ade9d956a847b94761ed47690060c0b67fc2c89bace7524",
+    "target_digest": "5b6e0e5e0e06f49f2ecd531c9223318498232702d69934aeb3a549d0b4b5a141"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Julien Cassaigne"
+    ],
+    "locator": "§3.1, Open problem 2, second question, printed p. 707 (PDF p. 7), “Does it characterize Sturmian words?”",
+    "path": "README.md",
+    "prior_credit": "Cassaigne proves the forward implication in Theorem 3.3. The TrureTuring declaration D5.S1.Words.Complexity.CassaigneSturmianCharacterization.result at 60e05b8f00446405fcf3d4251896a4c004852ef7 refutes the converse using the Fibonacci word with each letter duplicated.",
+    "revision": "ac2023eac251e5f9fe358886e884403d428503a8",
+    "sha256": "e5ea382a9987eab12ade9d956a847b94761ed47690060c0b67fc2c89bace7524"
+  },
+  "source_digest": "e5ea382a9987eab12ade9d956a847b94761ed47690060c0b67fc2c89bace7524",
+  "sources": {
+    "README.md": {
+      "sha256": "e5ea382a9987eab12ade9d956a847b94761ed47690060c0b67fc2c89bace7524"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nThe definitions of the word invariants and coding follow TrureTuring\n(Apache-2.0), CassaigneRecurrenceTransport.lean.\n-/\n\nopen scoped ENNReal Topology\n\n/-- All contiguous factors of length n. -/\nnoncomputable def CassaigneSturmian.factorLanguage (u : ℕ → Bool) (n : ℕ) :\n    Set (List Bool) :=\n  {w | ∃ i : ℕ, w = List.ofFn (fun j : Fin n => u (i + j.1))}\n\n/-- A positive period of a finite word. -/\ndef CassaigneSturmian.HasPeriod (w : List Bool) (p : ℕ) : Prop :=\n  0 < p ∧ ∀ i : ℕ, i + p < w.length → w.getD i false = w.getD (i + p) false\n\n/-- The least positive period. -/\nnoncomputable def CassaigneSturmian.per (w : List Bool) : ℕ :=\n  sInf {p : ℕ | CassaigneSturmian.HasPeriod w p}\n\n/-- The length of a word divided by its least positive period. -/\nnoncomputable def CassaigneSturmian.exponent (w : List Bool) : ℝ≥0∞ :=\n  (w.length : ℝ≥0∞) / (CassaigneSturmian.per w : ℝ≥0∞)\n\n/-- The supremum of the exponents at a fixed factor length. -/\nnoncomputable def CassaigneSturmian.indexAt (u : ℕ → Bool) (n : ℕ) : ℝ≥0∞ :=\n  ⨆ (w : {w : List Bool // w ∈ CassaigneSturmian.factorLanguage u n}),\n    CassaigneSturmian.exponent w.1\n\n/-- The asymptotic index. -/\nnoncomputable def CassaigneSturmian.indStar (u : ℕ → Bool) : ℝ≥0∞ :=\n  ⨅ N : ℕ, ⨆ n : ℕ, if N ≤ n then CassaigneSturmian.indexAt u n else 0\n\n/-- Each length-N block contains every length-n factor. -/\ndef CassaigneSturmian.HasRecurrenceBound (u : ℕ → Bool) (n N : ℕ) : Prop :=\n  ∀ w : List Bool, w ∈ CassaigneSturmian.factorLanguage u N →\n    ∀ x : List Bool, x ∈ CassaigneSturmian.factorLanguage u n →\n      ∃ i : ℕ, i + x.length ≤ w.length ∧\n        ∀ j : Fin x.length, x.getD j.1 false = w.getD (i + j.1) false\n\n/-- Finite bounds embedded in the extended natural numbers. -/\ndef CassaigneSturmian.recurrenceCandidates (u : ℕ → Bool) (n : ℕ) : Set ℕ∞ :=\n  {r | ∃ N : ℕ, r = (N : ℕ∞) ∧ CassaigneSturmian.HasRecurrenceBound u n N}\n\n/-- The least recurrence bound, with infinity when the set is empty. -/\nnoncomputable def CassaigneSturmian.recurrenceFunction (u : ℕ → Bool) (n : ℕ) : ℕ∞ :=\n  sInf (CassaigneSturmian.recurrenceCandidates u n)\n\n/-- The recurrence bound divided by the positive factor length. -/\nnoncomputable def CassaigneSturmian.recurrenceRatio (u : ℕ → Bool) (n : ℕ) : ℝ≥0∞ :=\n  if n = 0 then 0 else\n    (fun r : ℕ∞ => (r : ℝ≥0∞)) (CassaigneSturmian.recurrenceFunction u n) / (n : ℝ≥0∞)\n\n/-- The recurrence quotient. -/\nnoncomputable def CassaigneSturmian.rhoStar (u : ℕ → Bool) : ℝ≥0∞ :=\n  ⨅ n₀ : ℕ, ⨆ n : ℕ, if n₀ ≤ n then CassaigneSturmian.recurrenceRatio u n else 0\n\n/-- Lower mechanical coding, with true denoting a. -/\ndef CassaigneSturmian.floorCoding (u : ℕ → Bool) (α β : ℝ) : Prop :=\n  ∀ n : ℕ, u n = true ↔\n    ⌊α * (n : ℝ) + β⌋ = ⌊α * ((n + 1 : ℕ) : ℝ) + β⌋\n\n/-- Upper mechanical coding, with true denoting a. -/\ndef CassaigneSturmian.ceilCoding (u : ℕ → Bool) (α β : ℝ) : Prop :=\n  ∀ n : ℕ, u n = true ↔\n    ⌈α * (n : ℝ) + β⌉ = ⌈α * ((n + 1 : ℕ) : ℝ) + β⌉\n\n/-- Mechanical coding with an irrational slope in the unit interval. -/\ndef CassaigneSturmian.IsSturmian (u : ℕ → Bool) : Prop :=\n  ∃ α β : ℝ, Irrational α ∧ α ∈ Set.Icc 0 1 ∧\n    (CassaigneSturmian.floorCoding u α β ∨ CassaigneSturmian.ceilCoding u α β)\n\n/-- Cassaigne's characterization question, written as the converse implication. -/\ndef wishpool_target_prop : Prop :=\n  ∀ u : ℕ → Bool,\n    CassaigneSturmian.indStar u = CassaigneSturmian.rhoStar u →\n      CassaigneSturmian.IsSturmian u\n",
+    "state": "preparing",
+    "target_digest": "5b6e0e5e0e06f49f2ecd531c9223318498232702d69934aeb3a549d0b4b5a141"
+  },
+  "target_id": "proposition"
+}
