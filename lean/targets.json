@@ -24,6 +24,30 @@
           "value": "该蕴含式询问能否通过两个渐近量的一致性辨认斯图姆词，其中一个衡量重复的指数，另一个衡量因子的回归。"
         }
       },
+      "review": {
+        "boundary_cases": "A positive period always exists, including period one for the empty word. An empty set of recurrence bounds yields infinity. The tails from positive lengths omit the length-zero terms. Irrationality excludes the rational endpoints of the slope interval.",
+        "correspondence": {
+          "conclusion": "The word has an irrational mechanical slope in the closed unit interval and a real intercept. One fixed rounding convention gives the required letter equivalence at every natural index.",
+          "correspondence": "The Lean word type is Nat → Bool. The two invariants preserve infinity, and the conclusion existentially quantifies the slope and intercept outside a disjunction of two universally quantified codings.",
+          "definitions": "Section 1 defines contiguous factors and both mechanical codings. Sections 2.1 and 2.2 define the finite exponent and asymptotic index. Section 3 defines the recurrence function and its normalized upper limit.",
+          "hypotheses": "The adopted reading quantifies over one-sided infinite binary words. Equality of the extended-real asymptotic index and recurrence quotient is the only antecedent.",
+          "reviewer": "site-review-6VlcXGuC0g_1hiPvy2bc5Voqv-b5txx7oxuj4nY91P8",
+          "scope": "The question itself is a short reference to the equality. The binary scope is the archive’s interpretation, supported by the binary Sturmian definition and binary comparison in the same paragraph. The first question asks for an explanation of the forward equality and has its own locator.",
+          "source_statement": "Julien Cassaigne, On extremal properties of the Fibonacci word, 2008, §3.1, printed p. 707, Open problem 2, second question. The preceding Theorem 3.3 establishes equality for Sturmian words."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the factor language, periods, invariants and codings within the frozen target. The fixed TrureTuring result addresses the negation in the separate proof submission.",
+        "domains": "Infinite words are indexed by natural numbers from zero. Finite factors are lists over the same two letters. Lengths and starting indices are natural numbers. The recurrence function takes extended natural values and both asymptotic invariants take extended nonnegative real values.",
+        "evidence": {
+          "audit_sha256": "f2517ddbb40b70efd194aa1bfcbd0d6d3f5ee6e22ec01017864b79f3893e98bd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "45b81ef09e14f1a2aded17f72f387d7e86b8fea361f1e09fa6c9330a692a367b"
+        },
+        "nonvacuity": "Each factor length has a prefix in the language. The Fibonacci word supplies a word satisfying the equality by Theorems 2.3 and 3.1 and is identified as Sturmian in §1. The formal target permits any binary word and both finite and infinite common values.",
+        "preparer": "site-publication-ac2023eac251e5f9fe358886e884403d428503a8",
+        "reviewer": "site-review-6VlcXGuC0g_1hiPvy2bc5Voqv-b5txx7oxuj4nY91P8",
+        "source_sha256": "e5ea382a9987eab12ade9d956a847b94761ed47690060c0b67fc2c89bace7524",
+        "target_digest": "5b6e0e5e0e06f49f2ecd531c9223318498232702d69934aeb3a549d0b4b5a141"
+      },
       "source": {
         "authors": [
           "Julien Cassaigne"
@@ -34,7 +58,7 @@
         "revision": "ac2023eac251e5f9fe358886e884403d428503a8",
         "sha256": "e5ea382a9987eab12ade9d956a847b94761ed47690060c0b67fc2c89bace7524"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5b6e0e5e0e06f49f2ecd531c9223318498232702d69934aeb3a549d0b4b5a141"
     }
   }
